@@ -4,7 +4,7 @@
 
 一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
 
-版本：**3.0.2**　软件署名：**huangxiaoqi110**　开源协议：**MIT License Non-Commercial Use License**（仅限个人及非商业用途）
+版本：**3.0.2**　软件署名：**huangxiaoqi110**　开源协议：** Non-Commercial Use License**（仅限个人及非商业用途）
 
 *Free for personal and non-commercial use. Commercial use and resale are prohibited without the author's permission.*
 
