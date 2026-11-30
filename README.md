@@ -7,7 +7,7 @@ overspeed-governor verification reports. Open `index.html` in a browser, or
 wrap it in an Android WebView app (the released Android app does exactly
 that: the report form is a WebView around this file).
 
-Version: **2.8**
+Version: **2.9**
 
 ## What it does
 
