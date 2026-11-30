@@ -1,66 +1,50 @@
 # Elevator Governor Verification Report
 
-限速器校验报告 (Elevator Speed Limiter / Overspeed Governor Verification Report)
+限速器校验报告（电梯限速器动作速度校验报告）
 
-A single-file web app for filling in, checking and exporting elevator
-overspeed-governor verification reports. Open `index.html` in a browser, or
-wrap it in an Android WebView app (the released Android app does exactly
-that: the report form is a WebView around this file).
+一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
 
-Version: **3.0.1**
+版本：**3.0.2**　软件署名：**huangxiaoqi110**　开源协议：**MIT License**
 
-## What it does
+## 软件介绍
 
-- Fill in a verification report: unit, elevator number, governor model and
-  number, rated speed, rope diameter, safety-gear type, and the three
-  measured tripping speeds (electrical switch up / down, mechanical).
-- After selecting a rated speed, the app shows the qualified range for the
-  mechanical and electrical tripping speeds, based on the built-in rules
-  (mechanical tripping speed ≥ 115% of rated speed, up to the limit for the
-  safety-gear type; the electrical switch must act before / no later than
-  the mechanical trip, depending on the rated speed).
-- One-click text recognition: paste report data in `项目：内容` format
-  (for example `电梯编号： L8`, `第一次： 1.149、1.143、1.152`) and the app
-  fills the matching fields, including batch reports.
-- Automatic pass/fail judgement (reference only), problem description and
-  conclusion auto-fill, signatures, and export to Word (`.docx`) and CSV.
-- Saved reports, history search, and batch export as a ZIP of `.docx` files.
+本软件用于电梯限速器（安全钳联动装置）校验报告的填写与管理。填好报告后可以导出 Word（`.docx`）和 CSV，也可以在手机上保存、查看和分享已生成的报告。
 
-Rated speeds: 1.0, 1.6, 1.75, 2.0, 2.5, 3.0 m/s.
-Governor models: OL35, PB73.3.
+主要功能：
 
-## Use
+- 填写校验报告：使用单位、电梯编号、限速器型号与编号、额定速度、钢丝绳直径、安全钳型式，以及三次实测动作速度（电气开关上行 / 下行、机械动作速度）。
+- 选定额定速度后，自动显示机械和电气动作速度的合格范围（机械动作速度不小于额定速度的 115%，且不超过对应安全钳型式的上限；电气开关应在机械动作之前动作），供填写时参考。
+- 一键识别录入：把 `项目：内容` 格式的文本粘贴进去（例如 `电梯编号： L8`、`第一次： 1.149、1.143、1.152`），点**识别并自动填入**即可批量填入，也支持批量报告。
+- 自动判定合格 / 不合格（仅供参考）、问题描述和结论自动生成、签字、导出 Word 和 CSV。
+- 历史记录查询、已保存报告管理、批量导出 Word 压缩包。
+- 已保存报告里可以打印：打开报告文件后，在打开的应用里选择打印。
 
-1. Open `index.html` in a modern browser (Chrome, Edge, Safari).
-2. First time: open **设置** (Settings) and fill in the defaults
-   (unit, contacts, rated speed, inspector, reviewer, licence number, …),
-   then save.
-3. Fill in a report, or paste text into **一键识别录入** and click
-   **识别并自动填入**.
-4. Check every recognised / entered value before saving or exporting.
-   Measured speeds must be real measurements — the app shows the qualified
-   range for reference, it never invents a measured speed.
+额定速度：1.0、1.6、1.75、2.0、2.5、3.0 m/s；限速器型号：OL35、PB73.3。
 
-## Android
+## 使用方法
 
-The Android app is a WebView wrapper around `index.html`, with a small
-native bridge (`AndroidFiles`) for saving / opening / sharing exported
-files on the device. The wrapper source is not in this repository yet;
-this repository publishes the report app itself (`index.html`, version 2.8).
+1. 用现代浏览器（Chrome、Edge、Safari）打开 `index.html`。
+2. 第一次使用：先打开**设置**，填好默认值（使用单位、联系人、额定速度、检验员、审核员、证件编号等），再保存。
+3. 填写报告，或把文本粘贴到**一键识别录入**，点**识别并自动填入**。
+4. 保存或导出之前，请逐项核对识别和填写的内容。实测动作速度必须是真实测量值——软件只显示合格范围参考，不会自动编造实测速度。
 
-To install the released APK, uninstall any build signed with a different
-key first and back up saved reports, because uninstalling deletes the
-app's local data.
+## 安卓 App
 
-## Notes / risks
+安卓 App 是把 `index.html` 包在 WebView 里的应用，带一个小型原生桥接（`AndroidFiles`），用于在手机上保存、打开和分享导出的文件。
 
-- Text recognition is a helper, not a substitute for checking. Always
-  verify the recognised values, their order and the field they landed in.
-- Reports are only as good as the measurements entered. Final conclusions
-  must follow the applicable standards in force and the inspector's own
-  judgement.
-- Back up important reports regularly.
+安装发布的 APK 之前，请先备份已保存的报告；如果手机上装的是不同签名（例如旧版 Yz 签名）的版本，需要先卸载旧版再安装，卸载会清除 App 的本地数据。
 
-## License
+## 注意事项 / 风险告知
 
-MIT — see [LICENSE](LICENSE).
+- 文字识别只是辅助工具，不能代替人工核对。请务必核对识别结果的数值、顺序和填入的字段。
+- 报告的准确性取决于输入的实测数据。最终结论以现行相关标准和检验人员的判断为准。
+- 请定期备份重要报告。
+- 软件仅供参考，不构成任何保证；使用前请仔细阅读 App 内**软件说明**里的完整风险告知和免责声明。
+
+## 下载
+
+最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/elevator-speed-limiter-verification-report/releases) 里下载：`Elevator Governor Verification Report.apk`。
+
+## 开源协议
+
+MIT License，详见 [LICENSE](LICENSE)。

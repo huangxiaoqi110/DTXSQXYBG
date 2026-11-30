@@ -28,7 +28,8 @@ button{font:inherit;cursor:pointer}
 .top .btn.pri{background:var(--accent);border-color:var(--accent)}
 .top .sp{flex:1}
 #status{font-size:12.5px;color:#9fd3e3}
-.main{flex:1;display:flex;min-height:0}
+.main{flex:1;display:flex;min-height:0;padding-bottom:26px}
+#wm{position:fixed;left:0;right:0;bottom:0;text-align:center;color:#9aa7b1;font-size:12px;letter-spacing:1px;padding:6px 0 8px;pointer-events:none;z-index:5;background:linear-gradient(transparent,rgba(238,241,244,.92))}
 .form{width:480px;max-width:46vw;overflow:auto;padding:14px 16px 40px;background:var(--panel);border-right:1px solid var(--line)}
 .preview{flex:1;overflow:auto;padding:20px;display:flex;justify-content:center;align-items:flex-start}
 fieldset{border:1px solid var(--line);border-radius:8px;margin:0 0 14px;padding:10px 12px 12px}
@@ -136,7 +137,7 @@ table.hist tr:hover td{background:#f4f8fa}
   #printAll .paper:last-child{page-break-after:auto;break-after:auto}
   @page{size:A4;margin:0}
   html,body{background:#fff;height:auto;display:block}
-  .top,.form,#toast,dialog,.pvbar{display:none!important}
+  .top,.form,#toast,dialog,.pvbar,#wm{display:none!important}
   body.showprev .preview,.preview{display:block!important}
   .main{display:block}
   .preview{padding:0;display:block;overflow:visible}
@@ -167,7 +168,7 @@ table.hist tr:hover td{background:#f4f8fa}
 <div id="noticeOverlay">
   <div class="notice-card">
     <h2>软件使用说明及风险告知</h2>
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：Elevator Governor Verification Report<br>软件版本：v3.0.1　软件署名：huangxiaoqi110　开源许可证：MIT License</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：Elevator Governor Verification Report<br>软件版本：<span id="noticeVer">v3.0.2</span>　软件署名：huangxiaoqi110　开源许可证：MIT License</p>
     <div class="notice-body">
       <h3>一、首次设置</h3>
       <p>首次使用软件，请进入「设置」页面，根据实际需求填写所有必要的数据及相关参数，确认填写无误后，点击「保存设置」。</p>
@@ -295,7 +296,7 @@ table.hist tr:hover td{background:#f4f8fa}
       </div>
     </fieldset>
   </div>
-  <div class="preview" id="preview"><div class="pvbar"><button class="btn" id="bBack" type="button">← 返回</button> <button class="btn pri" id="bPrint" type="button">打印</button></div><div class="paper-wrap" id="wrap"><div class="paper" id="paper"></div></div></div>
+  <div class="preview" id="preview"><div class="pvbar"><button class="btn" id="bBack" type="button">← 返回</button></div><div class="paper-wrap" id="wrap"><div class="paper" id="paper"></div></div></div>
 </div>
 
 <dialog id="dHist">
@@ -333,7 +334,7 @@ table.hist tr:hover td{background:#f4f8fa}
     <p class="hint" id="dataDirInfo"></p>
   </div>
   <div class="ft"><button class="btn" data-close>取消</button><button class="btn pri" id="sSave">保存设置</button></div>
-  <div style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.1</div>
+  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.2</div>
 </dialog>
 
 <dialog id="dSign">
@@ -357,6 +358,7 @@ table.hist tr:hover td{background:#f4f8fa}
 <dialog id="dConfirm" style="width:min(420px,92vw)"><div class="bd" id="cMsg" style="padding:20px 18px"></div><div class="ft"><button class="btn" id="cNo">取消</button><button class="btn pri" id="cYes">确定</button></div></dialog>
 <div id="confirmBox" hidden><div class="confirm-card"><div class="bd" id="cMsg2" style="padding:20px 18px"></div><div class="ft"><button class="btn" id="cNo2">取消</button><button class="btn pri" id="cYes2">确定</button></div></div></div>
 <div id="toast"></div>
+<div id="wm">huangxiaoqi110</div>
 
 <script>
 "use strict";
@@ -1298,7 +1300,6 @@ const setTab = on => { document.body.classList.toggle('showprev', on); $('#bView
 $('#bView').onclick = () => setTab(true);
 $('#bFill').onclick = () => setTab(false);
 $('#bBack').onclick = () => setTab(false);
-$('#bPrint').onclick = () => { try { window.print(); } catch (e) { toast('打印失败'); } };
 addEventListener('beforeprint', () => { const w = $('#wrap'); w.dataset.t = w.style.transform; w.style.transform = 'none'; });
 addEventListener('afterprint', () => fit());
 /* history */
@@ -1858,6 +1859,10 @@ document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.ke
     syncInputs();
     dirty = false;
 }))();
+</script>
+<script>
+// 软件说明里的版本号自动跟随底部的版本号，不用每次手动改两处
+(function(){try{var f=document.getElementById('verFoot');var n=document.getElementById('noticeVer');if(f&&n){var m=f.textContent.match(/([0-9]+\.[0-9]+\.[0-9]+)/);if(m)n.textContent='v'+m[1];}}catch(e){}})();
 </script>
 </body>
 </html>
