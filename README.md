@@ -1,4 +1,4 @@
-# Elevator Speed Limiter Verification Report
+# Elevator Governor Verification Report
 
 限速器校验报告 (Elevator Speed Limiter / Overspeed Governor Verification Report)
 
@@ -7,7 +7,7 @@ overspeed-governor verification reports. Open `index.html` in a browser, or
 wrap it in an Android WebView app (the released Android app does exactly
 that: the report form is a WebView around this file).
 
-Version: **2.9**
+Version: **3.0.1**
 
 ## What it does
 
