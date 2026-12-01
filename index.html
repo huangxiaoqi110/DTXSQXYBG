@@ -86,8 +86,8 @@ dialog .hd{display:flex;align-items:center;padding:12px 16px;border-bottom:1px s
 dialog .hd .sp{flex:1}
 dialog .bd{padding:14px 16px;max-height:68vh;overflow:auto}
 dialog .ft{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
-/* 已保存报告：独立全屏模块 */
-#dFiles{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--bg)}
+/* 已保存报告：独立全屏模块（用 fixed+四边贴合，不用 100vh：旧 WebView 里 100vh 的 dialog 只占半屏） */
+#dFiles{position:fixed;top:0;right:0;bottom:0;left:0;width:100%;height:100%;max-width:none;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--bg)}
 #dFiles[open]{display:flex;flex-direction:column}
 #dFiles .hd{background:var(--panel)}
 #dFiles .bd{flex:1;max-height:none}
@@ -174,7 +174,7 @@ table.hist tr:hover td{background:#f4f8fa}
 <div id="noticeOverlay">
   <div class="notice-card">
     <h2>电梯限速器测试报告软件使用说明书</h2>
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：电梯限速器测试报告软件<br>英文名称：Elevator Speed Limiter Test Report<br>软件版本：<span id="noticeVer">v3.0.8</span><br>软件作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>软件许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：电梯限速器测试报告软件<br>英文名称：Elevator Speed Limiter Test Report<br>软件版本：<span id="noticeVer">v3.0.9</span><br>软件作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>软件许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
     <div class="notice-body">
       <h3>第一章 软件简介</h3>
       <p><b>1.1 软件概述</b></p>
@@ -340,7 +340,7 @@ table.hist tr:hover td{background:#f4f8fa}
       <p>涉及许可证授权的事项，以 PolyForm Noncommercial License 1.0.0 官方英文原文为准。</p>
       <p>涉及法律责任的事项，以适用的法律法规及有权机关的认定为准。</p>
       <p><b>版权及许可证信息</b></p>
-      <p style="text-align:center;color:var(--muted)">软件名称：Elevator Speed Limiter Test Report<br>中文名称：电梯限速器测试报告软件<br>版本：v3.0.8<br>作者：huangxiaoqi110<br>版权：Copyright © 2026 huangxiaoqi110<br>许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
+      <p style="text-align:center;color:var(--muted)">软件名称：Elevator Speed Limiter Test Report<br>中文名称：电梯限速器测试报告软件<br>版本：v3.0.9<br>作者：huangxiaoqi110<br>版权：Copyright © 2026 huangxiaoqi110<br>许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
       <p>许可证官方地址：</p>
       <p>https://polyformproject.org/licenses/noncommercial/1.0.0</p>
       <p>SPDX 登记地址：</p>
@@ -458,7 +458,7 @@ table.hist tr:hover td{background:#f4f8fa}
     <p class="hint" id="dataDirInfo"></p>
   </div>
   <div class="ft"><button class="btn" data-close>取消</button><button class="btn pri" id="sSave">保存设置</button></div>
-  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.8</div>
+  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.9</div>
 </dialog>
 
 <dialog id="dSign">
