@@ -174,7 +174,7 @@ table.hist tr:hover td{background:#f4f8fa}
 <div id="noticeOverlay">
   <div class="notice-card">
     <h2>电梯限速器测试报告软件使用说明书</h2>
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：电梯限速器测试报告软件<br>英文名称：Elevator Speed Limiter Test Report<br>软件版本：<span id="noticeVer">v3.0.9</span><br>软件作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>软件许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：电梯限速器测试报告软件<br>英文名称：Elevator Speed Limiter Test Report<br>软件版本：<span id="noticeVer">v3.0.10</span><br>软件作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>软件许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
     <div class="notice-body">
       <h3>第一章 软件简介</h3>
       <p><b>1.1 软件概述</b></p>
@@ -340,14 +340,14 @@ table.hist tr:hover td{background:#f4f8fa}
       <p>涉及许可证授权的事项，以 PolyForm Noncommercial License 1.0.0 官方英文原文为准。</p>
       <p>涉及法律责任的事项，以适用的法律法规及有权机关的认定为准。</p>
       <p><b>版权及许可证信息</b></p>
-      <p style="text-align:center;color:var(--muted)">软件名称：Elevator Speed Limiter Test Report<br>中文名称：电梯限速器测试报告软件<br>版本：v3.0.9<br>作者：huangxiaoqi110<br>版权：Copyright © 2026 huangxiaoqi110<br>许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
+      <p style="text-align:center;color:var(--muted)">软件名称：Elevator Speed Limiter Test Report<br>中文名称：电梯限速器测试报告软件<br>版本：v3.0.10<br>作者：huangxiaoqi110<br>版权：Copyright © 2026 huangxiaoqi110<br>许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
       <p>许可证官方地址：</p>
       <p>https://polyformproject.org/licenses/noncommercial/1.0.0</p>
       <p>SPDX 登记地址：</p>
       <p>https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html</p>
       <p>版权所有，保留所有依法享有的权利。</p>
 
-    </div><div class="notice-ft"><button class="btn pri" id="noticeOk" type="button" onclick="try{localStorage.setItem('gov_notice_read','1')}catch(e){};document.getElementById('noticeOverlay').hidden=true">我已阅读并理解，进入软件</button></div>
+    </div><div class="notice-ft"><button class="btn pri" id="noticeOk" type="button" onclick="markNoticeRead()">我已阅读并理解，进入软件</button></div>
   </div>
 </div>
 <div id="wxTip">当前是微信/QQ等内置浏览器，可能无法保存文件。请点右上角“…”，选择“在浏览器中打开”（Chrome、Edge、Safari、夸克、UC 等均可）。</div>
@@ -458,7 +458,7 @@ table.hist tr:hover td{background:#f4f8fa}
     <p class="hint" id="dataDirInfo"></p>
   </div>
   <div class="ft"><button class="btn" data-close>取消</button><button class="btn pri" id="sSave">保存设置</button></div>
-  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.9</div>
+  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.10</div>
 </dialog>
 
 <dialog id="dSign">
@@ -1986,7 +1986,10 @@ document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.ke
 </script>
 <script>
 // 使用说明只在第一次打开时弹出：点过“我已阅读并理解”后不再自动弹出，主界面的“使用说明”按钮随时可以再看
-(function(){try{if(localStorage.getItem('gov_notice_read'))document.getElementById('noticeOverlay').hidden=true;}catch(e){}})();
+/* 使用说明在每个版本首次打开时弹出：只有存入的版本号与当前版本一致才跳过（旧版存的是 '1'，新版会重新弹出） */
+function appVersion(){ try{ var f=document.getElementById('verFoot'); var m=f&&f.textContent.match(/([0-9]+\.[0-9]+\.[0-9]+)/); return m?m[1]:''; }catch(e){ return ''; } }
+function markNoticeRead(){ try{ var v=appVersion(); localStorage.setItem('gov_notice_read', v||'1'); }catch(e){} document.getElementById('noticeOverlay').hidden=true; }
+(function(){ try{ var v=appVersion(); if(v && localStorage.getItem('gov_notice_read')===v) document.getElementById('noticeOverlay').hidden=true; }catch(e){} })();
 </script>
 <script>
 // 软件说明里的版本号自动跟随底部的版本号，不用每次手动改两处
