@@ -86,6 +86,11 @@ dialog .hd{display:flex;align-items:center;padding:12px 16px;border-bottom:1px s
 dialog .hd .sp{flex:1}
 dialog .bd{padding:14px 16px;max-height:68vh;overflow:auto}
 dialog .ft{padding:10px 16px;border-top:1px solid var(--line);display:flex;gap:8px;justify-content:flex-end}
+/* 已保存报告：独立全屏模块 */
+#dFiles{width:100vw;max-width:none;height:100vh;max-height:none;margin:0;border:0;border-radius:0;box-shadow:none;background:var(--bg)}
+#dFiles[open]{display:flex;flex-direction:column}
+#dFiles .hd{background:var(--panel)}
+#dFiles .bd{flex:1;max-height:none}
 table.hist{width:100%;border-collapse:collapse}
 table.hist th,table.hist td{padding:7px 8px;border-bottom:1px solid var(--line);text-align:left}
 table.hist th{color:var(--muted);font-weight:500;font-size:12.5px}
@@ -169,247 +174,179 @@ table.hist tr:hover td{background:#f4f8fa}
 <div id="noticeOverlay">
   <div class="notice-card">
     <h2>电梯限速器测试报告软件使用说明书</h2>
-    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：Elevator Speed Limiter Test Report<br>软件中文名称：电梯限速器测试报告<br>软件版本：<span id="noticeVer">v3.0.5</span><br>作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>许可：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
+    <p style="text-align:center;color:var(--muted);font-size:13px;margin:2px 0 0">软件名称：电梯限速器测试报告软件<br>英文名称：Elevator Speed Limiter Test Report<br>软件版本：<span id="noticeVer">v3.0.8</span><br>软件作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>软件许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
     <div class="notice-body">
       <h3>第一章 软件简介</h3>
       <p><b>1.1 软件概述</b></p>
-      <p>电梯限速器测试报告软件（Elevator Speed Limiter Test Report）是一款用于辅助整理、录入和管理电梯限速器测试报告的工具。</p>
-      <p>软件旨在简化测试报告的资料录入、数据整理和报告编制流程，减少重复性操作，提高报告资料整理效率。</p>
-      <p>软件主要面向电梯检验检测相关人员及其他有电梯限速器测试报告整理需求的用户。</p>
+      <p>电梯限速器测试报告软件（Elevator Speed Limiter Test Report）是一款用于辅助整理、录入和管理电梯限速器测试报告的工具软件。</p>
+      <p>本软件旨在提高报告编制效率，减少重复性录入工作，为相关技术人员提供便捷的报告辅助功能。</p>
       <p><b>1.2 主要功能</b></p>
-      <p>软件主要提供以下功能：</p>
+      <p>本软件主要包含以下功能：</p>
       <ol>
-        <li><b>首次设置：</b>对软件运行所需的基础信息进行初始化设置。</li>
-        <li><b>一键识别录入：</b>辅助识别相关资料中的信息，并将识别结果用于报告信息录入。</li>
-        <li><b>批量报告管理：</b>对多份测试报告进行集中整理和管理。</li>
-        <li><b>报告编制辅助：</b>根据录入和整理的信息辅助生成测试报告。</li>
+        <li><b>首次设置：</b>提供必要的初始配置功能，方便用户完成软件基础设置。</li>
+        <li><b>一键识别录入：</b>辅助识别相关报告信息，减少手动录入工作。</li>
+        <li><b>批量报告管理：</b>支持对报告进行批量整理和管理，提高工作效率。</li>
+        <li><b>报告编制辅助：</b>为电梯限速器测试报告的编制提供辅助支持。</li>
       </ol>
-      <p><b>1.3 软件定位</b></p>
-      <p>本软件属于测试报告辅助工具，主要用于资料整理、信息录入和报告编制辅助。</p>
-      <p>本软件不具备替代实际测试工作的功能，也不替代合格人员的专业判断、符合要求的检测仪器、法定检验检测程序以及现行有效的法律法规和技术标准。</p>
-      <p>软件生成的内容应由使用者进行核对、确认和审核。</p>
-      <h3>第二章 软件使用前准备</h3>
-      <p><b>2.1 使用环境</b></p>
-      <p>使用前，请确认：</p>
-      <ul>
-        <li>已获得软件的合法使用权限。</li>
-        <li>软件文件完整，未被不可信来源修改。</li>
-        <li>计算机运行环境满足软件正常运行的要求。</li>
-        <li>用于报告编制的原始资料真实、完整、清晰。</li>
-        <li>已了解相关报告的编制要求及适用标准。</li>
-      </ul>
-      <p><b>2.2 资料准备</b></p>
-      <p>建议提前准备与限速器测试报告有关的资料，例如：</p>
-      <ul>
-        <li>电梯及使用单位的基本信息；</li>
-        <li>限速器相关设备信息；</li>
-        <li>测试记录和原始数据；</li>
-        <li>设备铭牌或相关资料图片；</li>
-        <li>报告编制所需的其他信息。</li>
-      </ul>
-      <p>具体资料应根据实际测试项目、报告格式和适用要求确定。</p>
-      <p><b>2.3 使用注意事项</b></p>
+      <p><b>1.3 软件适用范围</b></p>
+      <p>本软件适用于需要整理、录入和管理电梯限速器测试报告的相关人员，可作为日常报告编制工作的辅助工具。</p>
+      <p>本软件不属于法定检验检测设备，不具备电梯限速器实际测试、检测、校准或安全性能判定功能。</p>
+      <p><b>1.4 软件使用原则</b></p>
+      <p>用户应当根据实际测试情况录入和核对数据，确保报告内容真实、准确、完整。</p>
+      <p>本软件仅提供信息处理及报告编制辅助功能，不替代实际测试过程、专业技术判断及相关法定程序。</p>
+      <h3>第二章 软件使用说明</h3>
+      <p><b>2.1 首次使用</b></p>
+      <p>首次运行软件时，用户应按照软件界面提示完成必要的初始化设置。</p>
+      <p>请根据实际使用环境填写相关信息，并检查设置内容是否正确。</p>
+      <p><b>2.2 信息识别与录入</b></p>
+      <p>使用一键识别录入功能时，用户应确保待识别的图片、文件或其他信息来源清晰、完整。</p>
+      <p>识别完成后，应逐项核对识别结果，尤其是设备信息、测试数据、日期及其他关键内容。</p>
+      <p>自动识别结果可能受到图片质量、文字清晰度、排版及其他因素影响，不能直接视为准确的原始数据。</p>
+      <p><b>2.3 批量报告管理</b></p>
+      <p>用户可以根据软件提供的功能对相关报告进行批量整理和管理。</p>
+      <p>在进行批量处理前，建议检查所选文件及报告信息，避免误操作造成数据遗漏、覆盖或错误修改。</p>
+      <p><b>2.4 报告编制</b></p>
+      <p>用户应依据实际测试记录及相关技术资料编制报告。</p>
+      <p>报告生成后，应检查报告内容、数据、格式及相关信息，确认无误后再进行保存、打印或其他后续操作。</p>
+      <p><b>2.5 数据核对要求</b></p>
+      <p>所有通过自动识别、自动填写或其他辅助方式生成的信息，均应由用户进行人工核对。</p>
+      <p>对于测试数据、设备参数及其他具有技术意义的信息，应以真实测试记录和可靠原始资料为依据。</p>
+      <p>不得将软件自动生成或识别的内容直接视为实际测试结果。</p>
+      <h3>第三章 使用限制与免责声明</h3>
+      <p><b>3.1 软件功能定位</b></p>
+      <p>本软件仅作为电梯限速器测试报告编制及管理的辅助工具。</p>
+      <p>本软件不具备以下功能：</p>
       <ol>
-        <li>请勿将未经核实的信息直接作为正式报告内容。</li>
-        <li>原始测试数据应以实际测试记录为准。</li>
-        <li>图片识别或自动录入结果可能存在遗漏、误识别或格式错误。</li>
-        <li>请妥善保存原始资料及报告文件。</li>
-        <li>不应将软件生成的报告直接视为已经完成审核或具有法定效力的检测报告。</li>
+        <li>不执行电梯限速器实际测试。</li>
+        <li>不对电梯限速器进行检测、校准或性能验证。</li>
+        <li>不自动判定电梯限速器是否符合相关技术标准。</li>
+        <li>不替代检验检测机构、专业技术人员或依法授权人员的工作。</li>
+        <li>不替代法定检验检测程序、技术规范及相关法律法规要求。</li>
       </ol>
-      <h3>第三章 软件功能与操作说明</h3>
-      <p><b>3.1 首次设置</b></p>
-      <p>首次使用软件时，应根据软件界面提示完成必要的初始化设置。</p>
-      <p>建议按照以下步骤操作：</p>
-      <ol>
-        <li>启动软件。</li>
-        <li>进入首次设置或基础设置界面。</li>
-        <li>根据实际使用情况填写所需的基础信息。</li>
-        <li>检查填写内容是否正确。</li>
-        <li>保存设置。</li>
-        <li>返回软件主界面。</li>
-      </ol>
-      <p>首次设置的内容可能影响后续报告录入和编制，请在保存前仔细检查。</p>
-      <p><b>3.2 一键识别录入</b></p>
-      <p>一键识别录入功能用于辅助提取资料中的文字或相关信息，减少人工重复输入。</p>
-      <p>基本操作流程：</p>
-      <ol>
-        <li>准备需要识别的图片或资料。</li>
-        <li>在软件中进入相应的识别录入功能。</li>
-        <li>按照界面提示选择或导入待识别资料。</li>
-        <li>启动识别。</li>
-        <li>检查识别结果。</li>
-        <li>对错误、遗漏或格式不正确的信息进行人工修正。</li>
-        <li>确认信息无误后，将其用于报告编制。</li>
-      </ol>
-      <p>重要提示：</p>
-      <p>自动识别结果仅供辅助录入使用，不代表识别内容已经通过专业审核。对于设备编号、测试数据、日期、单位名称及其他关键字段，应逐项核对原始资料。</p>
-      <p>不得因软件提供自动识别功能而省略必要的人工核验。</p>
-      <p><b>3.3 批量报告管理</b></p>
-      <p>批量报告管理功能用于辅助集中整理多份测试报告，提高重复性报告资料的管理效率。</p>
-      <p>建议操作流程：</p>
-      <ol>
-        <li>进入批量报告管理功能。</li>
-        <li>根据软件界面提示添加或导入需要处理的报告资料。</li>
-        <li>检查各份报告对应的基本信息。</li>
-        <li>根据实际需要进行整理、修改或其他管理操作。</li>
-        <li>完成后检查报告数量、文件对应关系及资料完整性。</li>
-        <li>按照软件提供的方式保存或导出处理结果。</li>
-      </ol>
-      <p>注意事项：</p>
-      <ul>
-        <li>批量处理前，建议保留原始资料副本。</li>
-        <li>应检查不同设备、不同项目之间的资料是否对应正确。</li>
-        <li>不得将一份设备的测试数据错误地用于另一份设备的报告。</li>
-        <li>批量处理完成后，应逐份检查报告内容。</li>
-      </ul>
-      <p><b>3.4 报告编制辅助</b></p>
-      <p>报告编制辅助功能用于根据已录入或整理的信息，辅助完成测试报告的编制。</p>
-      <p>基本操作流程：</p>
-      <ol>
-        <li>选择需要编制的报告或对应项目。</li>
-        <li>检查报告中的基础信息。</li>
-        <li>核对设备信息及测试数据。</li>
-        <li>检查报告内容和格式。</li>
-        <li>根据实际情况补充或修改必要信息。</li>
-        <li>完成报告编制后进行人工复核。</li>
-        <li>按照实际工作要求保存或导出报告。</li>
-      </ol>
-      <p>报告编制过程中，应特别关注以下内容：</p>
-      <ul>
-        <li>使用单位及设备基本信息；</li>
-        <li>设备名称、型号及编号；</li>
-        <li>测试日期及相关记录；</li>
-        <li>原始测试数据；</li>
-        <li>数据单位和数值格式；</li>
-        <li>报告结论及其他必要内容。</li>
-      </ul>
-      <p>报告中的所有关键数据和结论均应以真实、有效的原始记录及适用的技术要求为依据。</p>
-      <p><b>3.5 文件保存与管理</b></p>
-      <p>使用软件过程中，应及时保存录入信息和处理结果。</p>
-      <p>建议：</p>
-      <ol>
-        <li>对重要资料保留原始副本。</li>
-        <li>按照项目、设备或日期建立清晰的文件分类。</li>
-        <li>避免不同项目使用相同或容易混淆的文件名称。</li>
-        <li>对正式报告和过程文件进行区分。</li>
-        <li>定期备份重要资料。</li>
-        <li>在对外提交报告前，再次检查文件内容及完整性。</li>
-      </ol>
-      <h3>第四章 使用限制与安全责任</h3>
-      <p><b>4.1 软件辅助性质</b></p>
-      <p>本软件仅用于辅助测试报告资料的整理、录入、管理和编制。</p>
-      <p>软件不能代替：</p>
-      <ul>
-        <li>实际的限速器测试工作；</li>
-        <li>符合要求的检测仪器及设备；</li>
-        <li>具备相应资格或能力的专业人员；</li>
-        <li>依法依规实施的检验检测程序；</li>
-        <li>现行有效的法律法规、技术标准和规范；</li>
-        <li>对测试数据、报告内容及结论进行必要的审核。</li>
-      </ul>
-      <p><b>4.2 数据准确性</b></p>
-      <p>使用者应对录入、识别、整理和生成的全部信息负责。</p>
-      <p>尤其应核实：</p>
-      <ul>
-        <li>自动识别结果是否准确；</li>
-        <li>原始数据是否真实完整；</li>
-        <li>设备信息是否与实际设备一致；</li>
-        <li>测试记录与报告内容是否对应；</li>
-        <li>报告中的计算、单位和格式是否正确；</li>
-        <li>报告结论是否符合适用的技术要求。</li>
-      </ul>
-      <p><b>4.3 报告审核</b></p>
-      <p>软件生成或整理的报告不应未经审核直接用于正式业务。</p>
-      <p>使用者应根据实际工作要求完成必要的检查、复核、审核和签署程序。</p>
-      <p><b>4.4 责任说明</b></p>
-      <p>使用者应自行判断软件是否适用于其具体工作场景，并确保使用行为符合适用的法律法规、技术标准、管理制度及相关业务要求。</p>
-      <p>因原始资料错误、人工录入错误、识别结果未经核对、错误使用软件或未履行必要审核程序而产生的问题，应由相关责任方按照适用规定处理。</p>
-      <h3>第五章 许可证声明</h3>
+      <p><b>3.2 数据真实性责任</b></p>
+      <p>用户应确保录入软件的所有数据、图片、文件及其他信息来源真实、合法、有效。</p>
+      <p>因原始数据错误、识别错误、人工录入错误或用户未进行必要核对而产生的问题，由相关责任主体依法承担相应责任。</p>
+      <p><b>3.3 报告审核责任</b></p>
+      <p>软件生成的报告仅作为辅助编制结果。</p>
+      <p>报告正式使用前，用户应按照所在单位的管理制度及相关法律法规要求完成必要的审核、确认和批准程序。</p>
+      <p>未经审核确认的报告，不应直接作为正式检验检测结论或其他具有证明效力的文件使用。</p>
+      <p><b>3.4 法规及技术标准</b></p>
+      <p>用户应自行了解并遵守适用于实际工作的法律法规、技术标准、安全规范及相关管理制度。</p>
+      <p>本软件不保证其报告模板、字段或处理方式始终符合所有地区、所有机构及所有时期的最新要求。</p>
+      <p><b>3.5 软件使用风险</b></p>
+      <p>用户应根据实际工作情况合理使用本软件，并自行做好重要数据及报告文件的备份。</p>
+      <p>因设备故障、系统异常、数据丢失、操作失误或其他不可归责于软件开发者的原因造成的损失，应依据适用法律法规及具体情况确定责任。</p>
+      <p><b>3.6 责任边界</b></p>
+      <p>本软件开发者不对用户未经核实直接使用识别结果、错误数据或未经审核报告所造成的后果承担超出适用法律规定范围的责任。</p>
+      <p>本章内容不构成对依法不得排除或限制的责任的免除。</p>
+      <h3>第四章 数据与文件管理建议</h3>
+      <p><b>4.1 文件保存</b></p>
+      <p>用户应妥善保存原始测试记录、相关图片、识别文件及最终报告。</p>
+      <p><b>4.2 数据备份</b></p>
+      <p>建议定期备份重要报告及相关数据，避免因设备损坏、系统故障或误操作造成数据丢失。</p>
+      <p><b>4.3 文件核对</b></p>
+      <p>在导出、复制、移动或批量处理报告文件时，应确认文件名称、保存位置及文件内容正确。</p>
+      <p><b>4.4 信息安全</b></p>
+      <p>用户应妥善管理报告中涉及的单位信息、设备信息及其他可能涉及个人信息或商业信息的内容。</p>
+      <p>未经授权，不得擅自向无关人员披露或传播相关资料。</p>
+      <h3>第五章 软件许可证说明</h3>
+      <p><b>5.1 许可证名称</b></p>
       <p>本软件采用 PolyForm Noncommercial License 1.0.0 许可证。</p>
-      <p>许可证名称：PolyForm Noncommercial License 1.0.0</p>
-      <p>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
-      <p>官方许可证地址：<a href="https://polyformproject.org/licenses/noncommercial/1.0.0" target="_blank" rel="noopener">https://polyformproject.org/licenses/noncommercial/1.0.0</a></p>
-      <p>SPDX 官方登记地址：<a href="https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html" target="_blank" rel="noopener">https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html</a></p>
-      <p>项目版权通知：</p>
-      <p>Required Notice: Copyright © 2026 huangxiaoqi110</p>
-      <p>以下内容为 PolyForm Noncommercial License 1.0.0 的中文参考翻译，按照官方英文许可证的章节顺序及条款内容编排，仅供阅读和理解，不构成对官方许可证的修改、补充或替代。如中文翻译与官方英文原文存在任何不一致，应以官方英文原文为准。</p>
-      <p><b>5.1 接受（Acceptance）</b></p>
-      <p>为了根据本许可证条款获得任何许可，使用者必须同意遵守这些条款，并将其作为获得所有许可的严格义务和条件。</p>
-      <p><b>5.2 版权许可（Copyright License）</b></p>
-      <p>许可方授予使用者一项针对本软件的版权许可，使使用者能够在任何允许的目的下，实施其他情况下可能侵犯许可方对本软件所享有版权的行为。</p>
-      <p>但是，使用者只能按照分发许可（Distribution License）的规定分发本软件，并且只能按照修改及新作品许可（Changes and New Works License）的规定对本软件进行修改或创作基于本软件的新作品。</p>
-      <p><b>5.3 分发许可（Distribution License）</b></p>
-      <p>许可方额外授予使用者一项版权许可，允许使用者分发本软件的副本。</p>
-      <p>该分发许可还涵盖按照修改及新作品许可（Changes and New Works License）所允许的方式，分发经过修改的软件及基于本软件创作的新作品。</p>
-      <p><b>5.4 通知（Notices）</b></p>
-      <p>使用者必须确保，任何从使用者处获得本软件全部或任何部分副本的人，同时获得本许可证条款的副本或上述许可证网址，以及许可方随软件提供的所有以纯文本形式编写、以 Required Notice: 开头的通知行。</p>
-      <p>例如：</p>
-      <p>Required Notice: Copyright Yoyodyne, Inc. (http://example.com)</p>
-      <p>本项目提供的通知为：</p>
-      <p>Required Notice: Copyright © 2026 huangxiaoqi110</p>
-      <p><b>5.5 修改及新作品许可（Changes and New Works License）</b></p>
-      <p>许可方额外授予使用者一项版权许可，允许使用者在任何允许的目的下对本软件进行修改，以及创作基于本软件的新作品。</p>
-      <p><b>5.6 专利许可（Patent License）</b></p>
-      <p>许可方授予使用者一项针对本软件的专利许可。</p>
-      <p>该许可涵盖许可方有权许可，或以后取得许可权的专利权利要求，前提是使用者使用本软件会侵犯这些专利权利要求。</p>
-      <p><b>5.7 非商业目的（Noncommercial Purposes）</b></p>
-      <p>任何非商业目的均属于本许可证允许的目的。</p>
-      <p><b>5.8 个人用途（Personal Uses）</b></p>
-      <p>个人为增进公共知识而进行研究、实验和测试，或为个人学习、私人娱乐、兴趣项目、业余活动或宗教活动而进行的使用，只要没有任何预期的商业应用，均属于本许可证允许的目的。</p>
-      <p><b>5.9 非商业组织（Noncommercial Organizations）</b></p>
-      <p>以下组织对本软件的使用均属于本许可证允许的目的，不论其资金来源或因资金来源而产生的义务如何：</p>
-      <ul>
-        <li>任何慈善组织；</li>
-        <li>教育机构；</li>
-        <li>公共研究组织；</li>
-        <li>公共安全或健康组织；</li>
-        <li>环境保护组织；</li>
-        <li>政府机构。</li>
-      </ul>
-      <p><b>5.10 合理使用（Fair Use）</b></p>
-      <p>使用者可能依据法律享有针对本软件的合理使用（Fair Use）权利。</p>
-      <p>本许可证条款不限制使用者依法享有的此类权利。</p>
-      <p><b>5.11 无其他权利（No Other Rights）</b></p>
-      <p>本许可证不允许使用者将其获得的任何许可再许可或转让给其他任何人，也不妨碍许可方将许可授予其他任何人。</p>
-      <p>本许可证不意味着使用者获得了任何其他许可。</p>
-      <p><b>5.12 专利抗辩（Patent Defense）</b></p>
-      <p>如果使用者提出任何书面主张，声称本软件侵犯或促成侵犯某项专利，则使用者依据本许可证获得的本软件专利许可将立即终止。</p>
-      <p>如果使用者的公司提出此类主张，则使用者代表该公司开展工作时所享有的本软件专利许可也将立即终止。</p>
-      <p><b>5.13 违规（Violations）</b></p>
-      <p>在使用者首次收到关于其违反本许可证任何条款，或实施任何超出其许可范围的软件行为的书面通知时，如果使用者能够在收到通知后的 32 天内完全遵守本许可证条款，并采取切实可行的措施纠正过去的违规行为，则其获得的许可仍可继续有效。</p>
-      <p>否则，使用者获得的所有许可将立即终止。</p>
-      <p><b>5.14 无责任（No Liability）</b></p>
-      <p>在法律允许的最大范围内，本软件按现状（As Is）提供，不附带任何保证或条件。</p>
-      <p>许可方不对使用者因本许可证条款或软件的使用及其性质而遭受的任何损害承担责任，无论相关主张基于何种法律请求或法律依据。</p>
-      <h3>第六章 常见问题</h3>
-      <p><b>6.1 自动识别的信息是否可以直接用于正式报告？</b></p>
-      <p>不建议直接使用。</p>
-      <p>自动识别结果可能存在误差，应与原始资料逐项核对，确认准确后再用于报告编制。</p>
-      <p><b>6.2 软件生成的报告是否可以直接作为正式报告？</b></p>
-      <p>软件仅提供报告编制辅助功能。</p>
-      <p>报告是否符合正式使用要求，应根据实际业务规定、适用标准及必要的审核程序确定。</p>
-      <p><b>6.3 批量处理后是否还需要逐份检查？</b></p>
-      <p>需要。</p>
-      <p>批量处理可以减少重复操作，但不能保证每份报告的资料对应关系和内容均正确。应逐份核对关键字段和测试数据。</p>
-      <p><b>6.4 软件能否代替限速器实际测试？</b></p>
-      <p>不能。</p>
-      <p>软件用于测试报告资料的整理和编制辅助，不能代替实际测试、检测仪器或专业人员的判断。</p>
-      <p><b>6.5 是否可以将软件用于商业项目？</b></p>
-      <p>应根据 PolyForm Noncommercial License 1.0.0 的具体定义判断。</p>
-      <p>如果使用场景超出该许可证允许的非商业范围，应事先取得版权持有人的适当授权。</p>
-      <p><b>6.6 是否可以修改软件或制作衍生版本？</b></p>
-      <p>应根据 PolyForm Noncommercial License 1.0.0 的 Changes and New Works License 条款，在许可允许的目的和范围内进行。</p>
-      <p>修改版本或衍生作品的分发也必须遵守许可证规定。</p>
-      <p><b>6.7 分发软件时是否需要附带许可证？</b></p>
-      <p>需要。</p>
-      <p>根据许可证 Notices 条款，分发软件或其部分内容时，应确保接收者同时获得许可证完整条款副本或官方网址，以及项目提供的 Required Notice 版权通知。</p>
-      <p><b>6.8 软件是否提供质量保证？</b></p>
-      <p>本软件依据 PolyForm Noncommercial License 1.0.0 的 No Liability 条款按现状提供。</p>
-      <p>具体保证和责任限制以许可证英文原文为准。</p>
-      <h3>第七章 版权与项目声明</h3>
-      <p style="text-align:center;color:var(--muted)">软件名称：Elevator Speed Limiter Test Report<br>软件中文名称：电梯限速器测试报告<br>软件版本：v3.0.5<br>作者：huangxiaoqi110<br>版权声明：Copyright © 2026 huangxiaoqi110<br>许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
-      <p>本软件的开发目的是辅助电梯限速器测试报告相关资料的整理、录入、管理和编制工作。</p>
-      <p>使用者应遵守适用法律法规、技术标准及软件许可证的全部规定，并对软件使用过程中形成的数据、报告及相关业务行为承担相应责任。</p>
+      <p>许可证官方地址：</p>
+      <p>https://polyformproject.org/licenses/noncommercial/1.0.0</p>
+      <p>SPDX 许可证标识：</p>
+      <p>PolyForm-Noncommercial-1.0.0</p>
+      <p><b>5.2 许可证适用范围</b></p>
+      <p>本软件的使用、复制、修改、分发及其他相关行为，应遵守 PolyForm Noncommercial License 1.0.0 的全部条款。</p>
+      <p>用户在使用本软件前，应认真阅读并理解许可证内容。</p>
+      <p><b>5.3 版权声明</b></p>
+      <p>本软件版权归作者所有。</p>
+      <p>Copyright © 2026 huangxiaoqi110</p>
+      <p>未经许可证允许，不得擅自删除、修改或隐瞒软件原有版权声明。</p>
+      <p><b>5.4 非商业用途限制</b></p>
+      <p>本软件采用非商业用途许可证。</p>
+      <p>用户仅可在许可证明确允许的范围内使用、复制、修改及分发本软件。</p>
+      <p>不得将本软件用于许可证所禁止的商业目的或其他不被允许的用途。</p>
+      <p>具体允许及禁止的使用行为，以 PolyForm Noncommercial License 1.0.0 官方原文为准。</p>
+      <p><b>5.5 软件复制与分发</b></p>
+      <p>用户复制或分发本软件时，应遵守许可证中的相关要求，并保留必要的版权声明及许可证文本。</p>
+      <p>不得通过删除版权声明、隐瞒许可证或其他方式规避许可证约束。</p>
+      <p><b>5.6 修改与衍生作品</b></p>
+      <p>用户对本软件进行修改、扩展或制作衍生作品时，应遵守许可证关于修改作品、版权声明及分发的相关规定。</p>
+      <p>修改后的作品不因修改行为而自动获得商业使用授权。</p>
+      <p><b>5.7 专利许可</b></p>
+      <p>许可证中的专利许可及相关限制，应以 PolyForm Noncommercial License 1.0.0 官方原文为准。</p>
+      <p>用户应遵守许可证关于专利权利及专利抗辩的相关规定。</p>
+      <p><b>5.8 个人用途</b></p>
+      <p>许可证允许的个人用途，应符合其关于研究、实验、测试、个人学习、私人娱乐、兴趣项目、业余活动及宗教活动等用途的规定。</p>
+      <p>上述用途不得具有预期的商业应用。</p>
+      <p>具体范围以许可证官方原文为准。</p>
+      <p><b>5.9 非商业组织用途</b></p>
+      <p>许可证对部分非商业组织的使用行为作出了具体规定。</p>
+      <p>符合许可证定义的慈善组织、教育组织、公共安全或健康组织及其他符合条件的组织，可在许可证规定范围内使用本软件。</p>
+      <p>是否符合条件，应以许可证中的定义和具体条款为准。</p>
+      <p><b>5.10 合理使用</b></p>
+      <p>许可证不限制法律明确允许的合理使用及其他不受版权限制的行为。</p>
+      <p>具体以适用法律法规及许可证原文为准。</p>
+      <p><b>5.11 权利保留</b></p>
+      <p>除许可证明确授予的权利外，其他权利均由相关权利人保留。</p>
+      <p>本软件的使用不代表用户获得许可证未明确授予的任何其他权利。</p>
+      <p><b>5.12 专利抗辩</b></p>
+      <p>用户应遵守许可证关于专利抗辩及相关许可终止的规定。</p>
+      <p>具体适用条件及后果以 PolyForm Noncommercial License 1.0.0 官方原文为准。</p>
+      <p><b>5.13 许可证违反及终止</b></p>
+      <p>如用户违反许可证条款，应按照许可证规定承担相应后果。</p>
+      <p>许可证对违规纠正期限及许可终止作出了具体规定，用户应认真阅读并遵守。</p>
+      <p><b>5.14 免责声明</b></p>
+      <p>本软件按照许可证规定的方式提供。</p>
+      <p>软件作者不对许可证中依法允许排除的保证及责任作出额外承诺。</p>
+      <p>许可证中的免责及责任限制条款，应以官方英文原文为准；法律法规不允许排除或限制的责任除外。</p>
+      <p><b>重要说明：</b></p>
+      <p>本章为中文许可证说明，仅用于帮助用户理解软件授权规则，不构成对官方许可证的修改、替代或完整翻译。</p>
+      <p>如本章中文说明与 PolyForm Noncommercial License 1.0.0 官方英文原文存在任何不一致，应以官方英文原文为准。</p>
+      <p>软件根目录中的 LICENSE 文件应保留 PolyForm Noncommercial License 1.0.0 官方完整英文文本，不得擅自删减、改写或替换官方条款。</p>
+      <h3>第六章 现场作业及移动设备使用安全须知</h3>
+      <p><b>6.1 遵守现场安全管理制度</b></p>
+      <p>用户在电梯机房、井道、轿顶、底坑及其他电梯相关作业区域使用本软件时，必须严格遵守所在单位、使用单位及现场管理方制定的安全管理制度、作业规程和安全操作要求。</p>
+      <p>如本软件的使用方式与现场安全管理要求存在冲突，应立即停止使用本软件，以现场安全管理要求为准。</p>
+      <p><b>6.2 手机及移动设备使用要求</b></p>
+      <p>在电梯机房、井道、轿顶、底坑及其他存在安全风险的区域，用户应根据现场管理规定决定是否可以使用手机、平板电脑等移动设备。</p>
+      <p>未经允许，不得在禁止使用移动设备的区域操作手机。</p>
+      <p>不得因查看、录入、拍摄或处理报告而影响正常作业、设备监护或安全操作。</p>
+      <p><b>6.3 禁止在危险作业过程中分心操作</b></p>
+      <p>在电梯运行、检修、调试、限速器测试及其他存在安全风险的作业过程中，用户不得因操作本软件而分散注意力。</p>
+      <p>不得在攀爬、跨越、站立于不稳定位置、接近运动部件或执行其他需要集中注意力的操作时使用手机。</p>
+      <p>需要录入或核对报告信息时，应在确认现场环境安全、作业状态允许，并按照现场规定取得必要许可后进行。</p>
+      <p><b>6.4 井道及机房作业安全</b></p>
+      <p>在井道、轿顶、底坑及机房等区域开展工作时，应按照规定落实作业许可、停梯、断电、上锁挂牌、警示隔离、监护及其他适用的安全措施。</p>
+      <p>不得为了拍照、识别、录入或查看报告而擅自进入危险区域、改变设备运行状态、解除安全防护措施或违反作业程序。</p>
+      <p><b>6.5 手机及设备管理</b></p>
+      <p>用户应妥善保管手机及其他移动设备，防止设备坠落、遗失或影响电梯设备正常运行。</p>
+      <p>不得将手机或其他物品放置在可能影响设备运行、机械运动、安全装置及检修作业的位置。</p>
+      <p><b>6.6 安全责任声明</b></p>
+      <p>本软件属于报告辅助工具，不具备现场作业安全监护、设备安全控制或危险作业许可功能，也不能替代安全培训、作业指导书、风险评估及现场安全管理。</p>
+      <p>用户应根据自身岗位职责和现场实际情况开展工作。</p>
+      <p>因违反安全操作规程、现场管理制度或擅自使用移动设备而产生的后果，由相关责任主体依法承担。</p>
+      <p>安全优先原则：任何时候，现场人身安全和设备安全均优先于软件操作及报告编制工作。</p>
+      <h3>第七章 其他说明</h3>
+      <p><b>7.1 软件更新</b></p>
+      <p>软件作者可能根据实际情况对软件进行维护、修复或功能更新。</p>
+      <p>软件更新不代表对既有报告数据的真实性或准确性作出重新确认。</p>
+      <p><b>7.2 用户反馈</b></p>
+      <p>用户在使用过程中如发现软件异常、功能问题或其他需要改进的内容，可通过软件提供的反馈渠道联系作者。</p>
+      <p><b>7.3 最终解释与适用法律</b></p>
+      <p>本说明书用于介绍软件功能、使用要求及相关责任边界。</p>
+      <p>本说明书不得解释为排除用户依法享有的权利，也不得解释为免除软件作者依法应承担的责任。</p>
+      <p>涉及许可证授权的事项，以 PolyForm Noncommercial License 1.0.0 官方英文原文为准。</p>
+      <p>涉及法律责任的事项，以适用的法律法规及有权机关的认定为准。</p>
+      <p><b>版权及许可证信息</b></p>
+      <p style="text-align:center;color:var(--muted)">软件名称：Elevator Speed Limiter Test Report<br>中文名称：电梯限速器测试报告软件<br>版本：v3.0.8<br>作者：huangxiaoqi110<br>版权：Copyright © 2026 huangxiaoqi110<br>许可证：PolyForm Noncommercial License 1.0.0<br>SPDX 标识：PolyForm-Noncommercial-1.0.0</p>
+      <p>许可证官方地址：</p>
+      <p>https://polyformproject.org/licenses/noncommercial/1.0.0</p>
+      <p>SPDX 登记地址：</p>
+      <p>https://spdx.org/licenses/PolyForm-Noncommercial-1.0.0.html</p>
+      <p>版权所有，保留所有依法享有的权利。</p>
+
     </div><div class="notice-ft"><button class="btn pri" id="noticeOk" type="button" onclick="try{localStorage.setItem('gov_notice_read','1')}catch(e){};document.getElementById('noticeOverlay').hidden=true">我已阅读并理解，进入软件</button></div>
   </div>
 </div>
@@ -514,9 +451,6 @@ table.hist tr:hover td{background:#f4f8fa}
       <div class="full"><label>审核人签名（默认，点开全屏手写或上传图片）</label>
         <div class="sigrow" id="sigRowReviewer"><img id="sigPrevReviewer" class="sigprev" alt="" hidden><span id="sigEmptyReviewer" class="sigempty">未签名</span><span class="sp"></span><button class="btn" id="sigOpenReviewer" type="button">点击签名</button></div>
       </div>
-      <div class="full"><label>公章（在报告上盖章）</label>
-        <div class="sigrow" id="stampRow"><img id="stampPrev" class="stampprev" alt="" hidden><span id="stampEmpty" class="sigempty">未设置公章</span><span class="sp"></span><label class="btn" for="stampUp">上传公章图片</label><input type="file" id="stampUp" accept="image/*" hidden><button class="btn" id="stampClear" type="button">清除</button></div>
-      </div>
       <div class="full"><label>维保单位许可证编号</label><input id="sLicense"></div>
       <div class="full"><label>校验依据（默认）</label><textarea id="sBasis"></textarea></div>
       <div class="full"><label>主要仪器设备（默认）</label><input id="sEquipment"></div>
@@ -524,7 +458,7 @@ table.hist tr:hover td{background:#f4f8fa}
     <p class="hint" id="dataDirInfo"></p>
   </div>
   <div class="ft"><button class="btn" data-close>取消</button><button class="btn pri" id="sSave">保存设置</button></div>
-  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.5</div>
+  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.0.8</div>
 </dialog>
 
 <dialog id="dSign">
@@ -534,14 +468,13 @@ table.hist tr:hover td{background:#f4f8fa}
 </dialog>
 
 <dialog id="dFiles">
-  <div class="hd">已保存报告 <span class="sp"></span><button class="btn" id="bFilesRefresh">刷新</button></div>
+  <div class="hd"><button class="btn" id="bFilesBack" type="button">← 返回</button><span style="margin-left:8px">已保存报告</span> <span class="sp"></span><button class="btn" id="bFilesRefresh">刷新</button></div>
   <div class="bd">
     <p class="hint" id="filesPath" style="margin-top:0"></p>
     <table class="hist"><thead><tr><th>文件名</th><th>大小</th><th>保存时间</th><th></th></tr></thead><tbody id="fBody"></tbody></table>
     <div id="fEmpty" class="hint" style="padding:16px;text-align:center">暂无已保存报告。点“保存”或“全部保存报告”后会出现在这里。</div>
     <div id="fNoBridge" class="hint" style="padding:16px;text-align:center" hidden>文件存放功能仅在安卓 App 内可用；当前是在浏览器里打开，导出的文件保存在浏览器下载文件夹。</div>
   </div>
-  <div class="ft"><button class="btn" data-close>关闭</button></div>
 </dialog>
 <dialog id="dExported" style="width:min(420px,92vw)"><div class="bd" id="expMsg" style="padding:20px 18px"></div><div class="ft"><button class="btn" id="expClose">关闭</button><button class="btn pri" id="expView">查看文件</button></div></dialog>
 <div id="printAll"></div>
@@ -673,15 +606,7 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
             }
             const one = (h, label, val, ctr) => row(h, cell(1657, 1, '', 1, ...label.map(l => para(l, C))), cell(8543, 6, '', 1, para(val, ctr ? C : {})));
             t += one(895, ['问题描述'], f.problem, 0) + one(645, ['校验依据'], f.basis, 0) + one(873, ['主要', '仪器设备'], f.equipment, 1) + one(613, ['校验结论:'], f.conclusion, 1);
-            let img = null, stampXML = '';
-            if (/^data:image\/(png|jpeg)/.test(f.stamp || '')) {
-                try {
-                    img = yield imgInfo(f.stamp);
-                }
-                catch (e) {
-                    img = null;
-                }
-            }
+            let img = null, stampXML = ''; // 公章已移除：DOCX 不再嵌入公章图片
             let sign1 = null, sign2 = null;
             if (/^data:image\/(png|jpeg)/.test(f.inspectorSign || '')) {
                 try {
@@ -736,12 +661,6 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
                 // 单段落：校验：姓名 + 签名图 + 空格 + 日期，日期紧跟签名之后
                 return `<w:p>${ppr}${txt(label + name)}${draw || ''}${txt('\u00a0\u00a0\u00a0')}${dateRuns(dateStr)}</w:p>`;
             };
-            if (img) {
-                // 公章按 26mm 宽（与预览 .stampimg 同宽），高按比例
-                const wMm = 26, hMm = wMm * img.h / img.w;
-                const cx = Math.round(wMm * 36000), cy = Math.round(hMm * 36000);
-                stampXML = `<w:r><w:drawing><wp:inline distT="0" distB="0" distL="0" distR="0"><wp:extent cx="${cx}" cy="${cy}"/><wp:effectExtent l="0" t="0" r="0" b="0"/><wp:docPr id="10" name="公章"/><wp:cNvGraphicFramePr/><a:graphic xmlns:a="http://schemas.openxmlformats.org/drawingml/2006/main"><a:graphicData uri="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:pic xmlns:pic="http://schemas.openxmlformats.org/drawingml/2006/picture"><pic:nvPicPr><pic:cNvPr id="10" name="公章"/><pic:cNvPicPr/></pic:nvPicPr><pic:blipFill><a:blip r:embed="rIdStamp"/><a:stretch><a:fillRect/></a:stretch></pic:blipFill><pic:spPr><a:xfrm><a:off x="0" y="0"/><a:ext cx="${cx}" cy="${cy}"/></a:xfrm><a:prstGeom prst="rect"><a:avLst/></a:prstGeom></pic:spPr></pic:pic></a:graphicData></a:graphic></wp:inline></w:drawing></w:r>`;
-            }
             let dp = para(dateCN(f.stampDate).replace(/ /g, '\u00a0'), { left: 700 });
             if (stampXML)
                 dp = dp.replace('</w:pPr>', '</w:pPr>' + stampXML);
@@ -915,7 +834,7 @@ function blank() {
     return { date: t, unit: settings.unit || '', contact: settings.contact || '', address: settings.address || '', phone: settings.phone || '', location: settings.location || '', rated: settings.rated || '', elevNo: '', gear: settings.gear || '', govModel: settings.govModel || '', rope: settings.rope || '', govNo: '',
         rows: [{ u: '', d: '', m: '' }, { u: '', d: '', m: '' }, { u: '', d: '', m: '' }],
         problem: '', basis: settings.basis || DEFAULT_BASIS, equipment: settings.equipment || DEFAULT_EQUIP, conclusion: '',
-        inspector: settings.inspector || '', inspectorDate: t, inspectorSign: settings.inspectorSign || '', reviewer: settings.reviewer || '', reviewerDate: t, reviewerSign: settings.reviewerSign || '', license: settings.license || '', stamp: settings.stamp || '', stampDate: t };
+        inspector: settings.inspector || '', inspectorDate: t, inspectorSign: settings.inspectorSign || '', reviewer: settings.reviewer || '', reviewerDate: t, reviewerSign: settings.reviewerSign || '', license: settings.license || '', stampDate: t };
 }
 function toast(m) { const e = $('#toast'); e.textContent = m; e.classList.add('on'); clearTimeout(toast.t); toast.t = setTimeout(() => e.classList.remove('on'), 2200); }
 function api(path, opt) {
@@ -1070,7 +989,7 @@ function reportHTML(f) {
     h += `<tr style="height:12.2mm"><td>校验依据</td><td colspan="6" class="l">${esc(f.basis).replace(/\n/g, '<br>')}</td></tr>`;
     h += `<tr style="height:16.3mm"><td>主要<br>仪器设备</td><td colspan="6">${esc(f.equipment)}</td></tr>`;
     h += `<tr style="height:11.6mm"><td>校验结论:</td><td colspan="6">${esc(f.conclusion)}</td></tr>`;
-    const stamp = f.stamp ? '<img class="stampimg" src="' + f.stamp + '" alt="">' : '';
+    const stamp = ''; // 公章已移除，不再盖章
     const sigImg = s => s ? `<img src="${s}" alt="">` : '';
     const sigZone = (name, sig) => `<span class="sigzone"><span class="signame">${esc(name)}</span>${sigImg(sig)}</span>`;
     // 日期里的连字符用不换行连字符（U+2011），再加 nowrap，日期永远只有一行；
@@ -1248,38 +1167,7 @@ async function normalizeStoredSignatures() {
    全屏层用 <dialog id="dSign">：原生顶层，能盖住已打开的设置对话框；旧 WebView 上
    showModal 打不开时先关掉设置对话框再试，仍打不开则用 open 属性兜底。 */
 const tmpSign = { inspectorSign: '', reviewerSign: '' };
-/* 公章：设置里上传印章图片（只写草稿 tmpStamp，点“保存设置”才进 settings），
-   新建报告时自动带入，报告预览与 DOCX 导出都会盖章。图片上传时按最长边 600px 缩小，避免存不下。 */
-let tmpStamp = '';
-function syncStampPreview() {
-    const img = document.getElementById('stampPrev'), empty = document.getElementById('stampEmpty');
-    if (tmpStamp) { img.src = tmpStamp; img.hidden = false; empty.hidden = true; }
-    else { img.hidden = true; empty.hidden = false; }
-}
-document.getElementById('stampUp').onchange = e => {
-    const fl = e.target.files[0];
-    e.target.value = '';
-    if (!fl)
-        return;
-    const rd = new FileReader();
-    rd.onload = () => {
-        const im = new Image();
-        im.onload = () => {
-            const max = 600, sc = Math.min(1, max / Math.max(im.naturalWidth, im.naturalHeight));
-            const cv = document.createElement('canvas');
-            cv.width = Math.max(1, Math.round(im.naturalWidth * sc));
-            cv.height = Math.max(1, Math.round(im.naturalHeight * sc));
-            cv.getContext('2d').drawImage(im, 0, 0, cv.width, cv.height);
-            tmpStamp = cv.toDataURL(/^data:image\/png/.test(rd.result) ? 'image/png' : 'image/jpeg', 0.9);
-            syncStampPreview();
-            toast('公章图片已载入');
-        };
-        im.onerror = () => toast('图片读取失败，请换一张试试');
-        im.src = rd.result;
-    };
-    rd.readAsDataURL(fl);
-};
-document.getElementById('stampClear').onclick = () => { tmpStamp = ''; syncStampPreview(); };
+/* 公章已移除：设置里不再提供公章上传，报告预览与导出也不再盖章。 */
 let signOverlayKey = null;        // 当前在签哪一个：'inspectorSign' | 'reviewerSign'
 let signOverlayInk = false;       // 全屏画布上是否有墨迹
 let signOverlayClosedSet = false; // 打开全屏层时是否替用户关掉了设置对话框
@@ -1482,7 +1370,8 @@ document.addEventListener('input', e => {
 $('#bAuto').onclick = () => { userEdited = { problem: false, conclusion: false }; autoFill(true); refresh(); toast('已按判定结果填写'); };
 /* ---------- actions ---------- */
 function payload() { const f = JSON.parse(JSON.stringify(form)); f.stamp = ''; delete f.useStamp; return f; }
-function exportForm(f) { const x = JSON.parse(JSON.stringify(f)); delete x.useStamp; return x; }
+function exportForm(f) { const x = JSON.parse(JSON.stringify(f)); x.stamp = ''; // 公章已移除
+    delete x.useStamp; return x; }
 function save(quiet) {
     return __awaiter(this, void 0, void 0, function* () {
         try {
@@ -1610,6 +1499,7 @@ function loadFiles() {
 }
 $('#bFiles').onclick = () => { loadFiles(); $('#dFiles').showModal(); };
 $('#bFilesRefresh').onclick = loadFiles;
+$('#bFilesBack').onclick = () => { try { $('#dFiles').close(); } catch (e) { } };
 $('#fBody').onclick = (e) => {
     const o = e.target.dataset.fopen, s = e.target.dataset.fshare, d = e.target.dataset.fdel, pr = e.target.dataset.fprint;
     if (o && hasFilesBridge()) { try { AndroidFiles.openFile(o); } catch (err) { toast('打开失败'); } }
@@ -1674,8 +1564,6 @@ $('#bSet').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
     tmpSign.inspectorSign = settings.inspectorSign || '';
     tmpSign.reviewerSign = settings.reviewerSign || '';
     syncSignPreviews();
-    tmpStamp = settings.stamp || '';
-    syncStampPreview();
     $('#sLicense').value = settings.license || '';
     $('#sBasis').value = settings.basis || DEFAULT_BASIS;
     $('#sEquipment').value = settings.equipment || DEFAULT_EQUIP;
@@ -1687,7 +1575,7 @@ $('#bSet').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
     $('#dSet').showModal();
 });
 $('#sSave').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
-    settings = { unit: $('#sUnit').value.trim(), contact: $('#sContact').value.trim(), phone: $('#sPhone').value.trim(), address: $('#sAddress').value.trim(), location: $('#sLocation').value.trim(), rated: $('#sRated').value.trim(), gear: $('#sGear').value.trim(), govModel: $('#sGovModel').value.trim(), rope: $('#sRope').value.trim(), inspector: $('#sInspector').value.trim(), inspectorSign: tmpSign.inspectorSign || '', reviewer: $('#sReviewer').value.trim(), reviewerSign: tmpSign.reviewerSign || '', stamp: tmpStamp || '', license: $('#sLicense').value.trim(), basis: $('#sBasis').value, equipment: $('#sEquipment').value.trim() };
+    settings = { unit: $('#sUnit').value.trim(), contact: $('#sContact').value.trim(), phone: $('#sPhone').value.trim(), address: $('#sAddress').value.trim(), location: $('#sLocation').value.trim(), rated: $('#sRated').value.trim(), gear: $('#sGear').value.trim(), govModel: $('#sGovModel').value.trim(), rope: $('#sRope').value.trim(), inspector: $('#sInspector').value.trim(), inspectorSign: tmpSign.inspectorSign || '', reviewer: $('#sReviewer').value.trim(), reviewerSign: tmpSign.reviewerSign || '', license: $('#sLicense').value.trim(), basis: $('#sBasis').value, equipment: $('#sEquipment').value.trim() };
     try {
         yield api('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings) });
     }
@@ -1703,8 +1591,6 @@ $('#sSave').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
         form.inspectorSign = settings.inspectorSign;
     if (settings.reviewerSign && !form.reviewerSign)
         form.reviewerSign = settings.reviewerSign;
-    if (settings.stamp && !form.stamp)
-        form.stamp = settings.stamp;
     autoFill(false);
     $('#dSet').close();
     syncInputs();
@@ -2082,6 +1968,14 @@ document.addEventListener('keydown', e => { if ((e.ctrlKey || e.metaKey) && e.ke
     }
     catch (_a) {
         settings = {};
+    }
+    // 公章已移除：清除旧版本保存过的公章图片，避免旧设置继续盖章
+    if (settings && settings.stamp) {
+        delete settings.stamp;
+        try {
+            yield api('/api/settings', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(settings) });
+        }
+        catch (_b) { }
     }
     // 旧版存的全画布签名（v2.1 之前）先规范化一遍再进表单，不用重新签
     try { yield normalizeStoredSignatures(); } catch (_a) { }
