@@ -1,36 +1,154 @@
-SPDX-License-Identifier: LicenseRef-Non-Commercial-Use-License
+# Non-Commercial Use License
 
-Copyright (c) 2026 huangxiaoqi110
+**Software:** Elevator Speed Limiter Test Report\
+**Chinese Name:** 电梯限速器测试报告\
+**Version:** 3.0.2\
+**Copyright:** Copyright © 2026 huangxiaoqi110\
+**SPDX-License-Identifier:** `LicenseRef-Non-Commercial-Use-License`
 
-Non-Commercial Use License
+Copyright © 2026 huangxiaoqi110. All rights reserved, subject to the
+terms below.
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to use, copy, modify, and distribute the Software for personal, educational, research, technical exchange, and other non-commercial purposes, subject to the following conditions:
+## 1. Grant of License
 
-1. The Software may be freely used, copied, modified, and distributed for non-commercial purposes.
-2. Selling the Software, modified versions, or any substantial part of the Software for commercial purposes is strictly prohibited without prior written permission from the copyright holder.
-3. Commercial use, commercial distribution, resale, commercial sublicensing, or any other commercial exploitation of the Software or its modified versions is prohibited without prior written permission from the copyright holder.
-4. The original copyright notice, this license, and the SPDX license identifier must be retained in all copies or substantial portions of the Software.
-5. Any modified or derivative versions distributed by users must clearly indicate that modifications have been made and must retain the original copyright information and license terms.
-6. This license does not grant any trademark rights or other intellectual property rights beyond those expressly stated herein.
+The copyright holder grants you a limited, revocable, non-exclusive,
+non-transferable license to use, copy, modify, and distribute this
+Software, in source-code or object-code form, solely for personal,
+educational, research, learning, and other non-commercial purposes,
+subject to the conditions of this License.
 
-DISCLAIMER OF WARRANTY
+You may: - install and run the Software for personal or other
+non-commercial purposes; - make copies of the Software for
+non-commercial use; - modify the Software for non-commercial use; -
+distribute unmodified copies or modified versions for non-commercial
+purposes, provided that you comply with this License.
 
-THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, OR NON-INFRINGEMENT.
+## 2. Restrictions on Commercial Use
 
-THE COPYRIGHT HOLDER DOES NOT WARRANT THAT THE SOFTWARE WILL OPERATE WITHOUT ERRORS, INTERRUPTIONS, OR DATA LOSS.
+Unless you have obtained prior written permission from the copyright
+holder, you must not, directly or indirectly:
 
-LIMITATION OF LIABILITY
+-   sell, rent, lease, or otherwise commercially exploit the Software or
+    any part of it;
+-   use the Software in a commercial product, commercial service, or
+    revenue-generating activity;
+-   distribute, sublicense, or make the Software available for
+    commercial purposes;
+-   resell the Software, modified versions, or materials derived from
+    it;
+-   charge a fee for access to, or use of, the Software, except for
+    reasonable charges that only recover the actual cost of
+    non-commercial distribution;
+-   use the Software to provide paid testing, inspection, consulting,
+    reporting, or other services.
 
-TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR OTHER DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE USE OF, INABILITY TO USE, MODIFICATION, OR DISTRIBUTION OF THE SOFTWARE.
+**Commercial use** includes, but is not limited to, using the Software
+as part of any paid service, commercial product, or revenue-generating
+business activity, regardless of whether the Software itself is provided
+free of charge.
 
-NOTHING IN THIS LICENSE SHALL EXCLUDE OR LIMIT ANY LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.
+If you wish to use the Software for any commercial purpose, you must
+obtain a separate written license from the copyright holder before such
+use.
 
-⸻
+## 3. Redistribution Requirements
 
-Copyright (c) 2026 huangxiaoqi110
+When redistributing the Software or any modified version for permitted
+non-commercial purposes, you must:
 
-Software: Elevator Speed Limiter Test Report
+1.  include this License in its entirety;
+2.  retain all existing copyright, attribution, and proprietary notices;
+3.  clearly identify any files or portions that you have modified, where
+    reasonably practicable;
+4.  not remove, obscure, or misrepresent the original authorship or
+    copyright information;
+5.  ensure that recipients are made aware of, and receive a copy of,
+    this License.
 
-License: Non-Commercial Use License
+You may not apply additional terms that contradict or restrict the
+rights expressly granted by this License.
 
-SPDX-License-Identifier: LicenseRef-Non-Commercial-Use-License
+## 4. Modifications and Derivative Works
+
+You may modify the Software for permitted non-commercial purposes. You
+must clearly mark your modifications and must not represent modified
+versions as the unmodified original release.
+
+Unless you have obtained prior written permission, modified versions and
+derivative works remain subject to this License and may only be used or
+distributed for non-commercial purposes.
+
+## 5. Third-Party Components
+
+The Software may include or depend on third-party software, libraries,
+fonts, tools, or other materials. Such components are governed by their
+own applicable licenses and notices. This License does not replace,
+expand, or restrict the licenses governing those third-party components.
+
+You are responsible for reviewing and complying with the applicable
+third-party license terms.
+
+## 6. Trademarks and Other Rights
+
+This License does not grant permission to use the copyright holder's
+name, personal name, project name, logos, or other trademarks to endorse
+or promote products or services without prior written permission.
+
+All rights not expressly granted in this License are reserved by the
+copyright holder.
+
+## 7. Disclaimer of Warranty
+
+THE SOFTWARE IS PROVIDED "AS IS" AND "AS AVAILABLE", WITHOUT WARRANTIES
+OR CONDITIONS OF ANY KIND, WHETHER EXPRESS, IMPLIED, OR STATUTORY,
+INCLUDING, WITHOUT LIMITATION, WARRANTIES OF MERCHANTABILITY, FITNESS
+FOR A PARTICULAR PURPOSE, TITLE, NON-INFRINGEMENT, ACCURACY, OR
+RELIABILITY.
+
+The copyright holder does not warrant that the Software will be
+uninterrupted, error-free, secure, compatible with every system, or
+suitable for any particular inspection, testing, certification, or
+regulatory purpose.
+
+## 8. Limitation of Liability
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE
+COPYRIGHT HOLDER OR CONTRIBUTORS BE LIABLE FOR ANY INDIRECT, INCIDENTAL,
+SPECIAL, EXEMPLARY, PUNITIVE, OR CONSEQUENTIAL DAMAGES, OR FOR ANY LOSS
+OF DATA, PROFITS, REVENUE, BUSINESS, OR GOODWILL, ARISING OUT OF OR IN
+CONNECTION WITH THE SOFTWARE or this License, regardless of the theory
+of liability.
+
+Nothing in this License excludes or limits liability to the extent that
+such liability cannot lawfully be excluded or limited under applicable
+law.
+
+## 9. Termination
+
+This License automatically terminates if you materially breach its
+terms. Upon termination, you must stop using and distributing the
+Software and destroy copies in your possession or control, except to the
+extent retention is required by applicable law.
+
+Provisions which by their nature should survive termination will remain
+in effect.
+
+## 10. No Additional Rights
+
+No rights are granted by implication, estoppel, or otherwise. Any
+permission not expressly granted in this License requires prior written
+authorization from the copyright holder.
+
+## 11. Acceptance
+
+By downloading, installing, copying, modifying, or using the Software,
+you acknowledge that you have read and understood this License and agree
+to be bound by its terms. If you do not agree, do not use, copy, modify,
+or distribute the Software.
+
+------------------------------------------------------------------------
+
+**SPDX note:** `LicenseRef-Non-Commercial-Use-License` is a
+project-specific license identifier. It is not an SPDX-listed standard
+license. The complete terms of this custom license are provided in this
+file.
