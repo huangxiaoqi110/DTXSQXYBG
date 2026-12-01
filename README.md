@@ -6,7 +6,7 @@
 
 一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
 
-版本：**3.0.14**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
+版本：**3.0.15**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
 
 *Free for personal and non-commercial use. Commercial use and resale are prohibited without the author's permission.*
 
@@ -24,6 +24,7 @@
 - 已保存报告里可以打印：打开报告文件后，在打开的应用里选择打印。
 - 打开 App 时有开屏动画（应用图标与名称淡入，约 1.7 秒后进入主界面）；冷启动时窗口背景也是同样的深色，不会先闪一下白屏。
 - 底部导航：填写、查看报告、已保存报告、设置四个板块在底部切换，各占一屏；设置里最下面有“软件使用说明”。
+- 每次打开软件都会先弹安全警告（PPE、LOTO、井道作业等 12 条），点“我已知晓”才进入软件；使用说明不再首次打开时自动弹出。
 - 已保存报告里可以按文件名搜索。
 - 点“识别并自动填入”时，如果当前报告里已经有数据，会先按限速器编号提示确认，避免把填好的报告覆盖掉。
 
