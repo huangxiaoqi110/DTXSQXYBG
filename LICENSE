@@ -1,33 +1,36 @@
 SPDX-License-Identifier: LicenseRef-Non-Commercial-Use-License
 
+Copyright (c) 2026 huangxiaoqi110
 
+Non-Commercial Use License
+
+Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the “Software”), to use, copy, modify, and distribute the Software for personal, educational, research, technical exchange, and other non-commercial purposes, subject to the following conditions:
+
+1. The Software may be freely used, copied, modified, and distributed for non-commercial purposes.
+2. Selling the Software, modified versions, or any substantial part of the Software for commercial purposes is strictly prohibited without prior written permission from the copyright holder.
+3. Commercial use, commercial distribution, resale, commercial sublicensing, or any other commercial exploitation of the Software or its modified versions is prohibited without prior written permission from the copyright holder.
+4. The original copyright notice, this license, and the SPDX license identifier must be retained in all copies or substantial portions of the Software.
+5. Any modified or derivative versions distributed by users must clearly indicate that modifications have been made and must retain the original copyright information and license terms.
+6. This license does not grant any trademark rights or other intellectual property rights beyond those expressly stated herein.
+
+DISCLAIMER OF WARRANTY
+
+THE SOFTWARE IS PROVIDED “AS IS”, WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED, INCLUDING BUT NOT LIMITED TO WARRANTIES OF MERCHANTABILITY, FITNESS FOR A PARTICULAR PURPOSE, ACCURACY, RELIABILITY, OR NON-INFRINGEMENT.
+
+THE COPYRIGHT HOLDER DOES NOT WARRANT THAT THE SOFTWARE WILL OPERATE WITHOUT ERRORS, INTERRUPTIONS, OR DATA LOSS.
+
+LIMITATION OF LIABILITY
+
+TO THE MAXIMUM EXTENT PERMITTED BY APPLICABLE LAW, IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY DIRECT, INDIRECT, INCIDENTAL, SPECIAL, CONSEQUENTIAL, OR OTHER DAMAGES ARISING OUT OF OR IN CONNECTION WITH THE USE OF, INABILITY TO USE, MODIFICATION, OR DISTRIBUTION OF THE SOFTWARE.
+
+NOTHING IN THIS LICENSE SHALL EXCLUDE OR LIMIT ANY LIABILITY THAT CANNOT BE EXCLUDED OR LIMITED UNDER APPLICABLE LAW.
+
+⸻
 
 Copyright (c) 2026 huangxiaoqi110
 
-Permission is hereby granted, free of charge, to any person obtaining a copy of this software and associated documentation files (the "Software"), to use, copy, modify, and distribute the Software for personal and non-commercial purposes, subject to the following conditions:
+Software: Elevator Speed Limiter Test Report
 
-1. The Software may be freely used, copied, modified, and distributed for non-commercial purposes.
-2. Selling the Software, modified versions, or any substantial part of the Software is strictly prohibited without prior written permission from the copyright holder.
-3. Commercial use, commercial distribution, resale, or sublicensing for commercial purposes is prohibited without prior written permission from the copyright holder.
-4. The original copyright notice and this license must be retained in all copies or substantial portions of the Software.
+License: Non-Commercial Use License
 
-THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR IMPLIED. IN NO EVENT SHALL THE COPYRIGHT HOLDER BE LIABLE FOR ANY CLAIM, DAMAGES, OR OTHER LIABILITY ARISING FROM THE USE OF THE SOFTWARE.
-
----
-
-中文说明（仅供参考，以上英文原文为准）
-
-Non-Commercial Use License 非商业使用许可证
-
-版权所有 (c) 2026 huangxiaoqi110
-
-兹免费授予任何获得本软件及相关文档文件（以下简称“本软件”）副本的人士以下权利：为个人及非商业目的使用、复制、修改和分发本软件，但须遵守以下条件：
-
-1. 本软件可免费用于非商业目的的使用、复制、修改和分发。
-2. 未经版权持有人事先书面许可，严禁出售本软件、修改版本或本软件的任何实质部分。
-3. 未经版权持有人事先书面许可，禁止商业使用、商业分发、转售或为商业目的再授权。
-4. 在本软件的所有副本或实质部分中，必须保留原始版权声明和本许可证。
-
-本软件按“现状”提供，不作任何明示或暗示的保证。在任何情况下，版权持有人均不对因使用本软件而产生的任何索赔、损害或其他责任承担责任。
-
-一句话说明：免费供个人及非商业用途使用；未经作者许可，禁止商业使用和转售。
+SPDX-License-Identifier: LicenseRef-Non-Commercial-Use-License
