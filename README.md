@@ -6,7 +6,7 @@
 
 一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
 
-版本：**3.0.16**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
+版本：**3.0.17**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
 
 *Free for personal and non-commercial use. Commercial use and resale are prohibited without the author's permission.*
 
@@ -28,6 +28,7 @@
 - 已保存报告里可以按文件名搜索。
 - 点“识别并自动填入”时，会按电梯编号和限速器编号查重：如果这两个编号都和批量报告或已保存报告里已有的某份报告一致，就先提示确认，避免重复录入覆盖；对不上就直接填入，不提示。
 - 批量报告里的“查看报告”会打开查看报告页面，显示选中的那份报告。
+- 额定速度可选 1.0、1.6、1.75、2.0、2.5、3.0、4.0、5.0、6.0 m/s；限速器型号可选 OL35、PB73.3、OL100、OL120。
 
 额定速度：1.0、1.6、1.75、2.0、2.5、3.0 m/s；限速器型号：OL35、PB73.3。
 
