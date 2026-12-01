@@ -1,5 +1,7 @@
 # Elevator Governor Verification Report
 
+<img src="icon.png" width="120" alt="App 图标：电梯限速器">
+
 限速器校验报告（电梯限速器动作速度校验报告）
 
 一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
