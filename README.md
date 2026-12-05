@@ -6,7 +6,7 @@
 
 一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
 
-版本：**3.0.25**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
+版本：**3.1.3**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
 
 *Free for personal and non-commercial use. Commercial use and resale are prohibited without the author's permission.*
 
@@ -18,7 +18,7 @@
 
 - 填写校验报告：使用单位、电梯编号、限速器型号与编号、额定速度、钢丝绳直径、安全钳型式，以及三次实测动作速度（电气开关上行 / 下行、机械动作速度）。
 - 选定额定速度后，自动显示机械和电气动作速度的合格范围（机械动作速度不小于额定速度的 115%，且不超过对应安全钳型式的上限；电气开关应在机械动作之前动作），供填写时参考。
-- 一键识别录入：把 `项目：内容` 格式的文本粘贴进去（例如 `电梯编号： L8`、`第一次： 1.149、1.143、1.152`），点**识别并自动填入**即可批量填入，也支持批量报告。
+- 一键识别录入：把 `项目：内容` 格式的文本粘贴进去（例如 `电梯编号： L8`、`第一次： 1.149、1.143、1.152`），点**识别并自动填入**即可批量填入，也支持批量报告。 填写页顶部也可以直接填电梯编号和限速器编号。
 - 自动判定合格 / 不合格（仅供参考）、问题描述和结论自动生成、签字、导出 Word 和 CSV。
 - 历史记录查询、已保存报告管理、批量导出 Word 压缩包。
 - 已保存报告里可以打印：打开报告文件后，在打开的应用里选择打印。
@@ -55,7 +55,7 @@
 
 ## 下载
 
-最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/elevator-speed-limiter-verification-report/releases) 里下载：`限速器助手.apk`。
+最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/Sla/releases) 里下载：`限速器助手.apk`。
 
 ## 开源协议
 
