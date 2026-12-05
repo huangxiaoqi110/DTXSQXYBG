@@ -6,7 +6,7 @@
 
 一个单文件网页应用，用于填写、校验和导出电梯限速器校验报告。用浏览器直接打开 `index.html` 就能用；发布的安卓 App 就是把这个文件包在 WebView 里。
 
-版本：**3.1.3**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
+版本：**3.1.4**　软件署名：**huangxiaoqi110**　开源协议：**PolyForm Noncommercial License 1.0.0**（仅限非商业用途）
 
 *Free for personal and non-commercial use. Commercial use and resale are prohibited without the author's permission.*
 
@@ -55,7 +55,7 @@
 
 ## 下载
 
-最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/Sla/releases) 里下载：`xiansuqi-zhushou-v3.1.3.apk`。
+最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/Sla/releases) 里下载：`xiansuqi-zhushou-v3.1.4.apk`。
 
 ## 开源协议
 
