@@ -244,6 +244,7 @@ table.hist tr:hover td{background:#f4f8fa}
         <li><b>首次设置：</b>提供必要的初始配置功能，方便用户完成软件基础设置。</li>
         <li><b>一键识别录入：</b>辅助识别相关报告信息，减少手动录入工作。填写页顶部可直接填写电梯编号和限速器编号；识别时也可以从粘贴的文本中自动提取限速器编号。</li>
         <li><b>批量报告管理：</b>支持对报告进行批量整理和管理，提高工作效率。</li>
+<li><b>故障记录：</b>记录电梯故障的时间、现象与处理情况，可按状态筛选、搜索、导出 CSV。</li>
         <li><b>报告编制辅助：</b>为电梯限速器测试报告的编制提供辅助支持。</li>
       </ol>
       <p><b>1.3 软件适用范围</b></p>
@@ -274,6 +275,10 @@ table.hist tr:hover td{background:#f4f8fa}
       <p>不得将软件自动生成或识别的内容直接视为实际测试结果。</p>
       <p><b>2.6 报告日期设置</b></p>
       <p>在「设置」里可以手动选择报告日期。不选则新建报告用当天日期；选了日期后，新建报告的校验日期、校验日期、审核日期都用这个日期。报告里也可以单独改每个日期。</p>
+      <p><b>2.7 故障记录</b></p>
+      <p>在底部「故障记录」里可以新增电梯故障记录：填写电梯编号、故障时间、故障现象、处理情况，并选择处理状态（待处理、处理中、已处理）。故障时间留空则默认用当前时间。</p>
+      <p>列表按故障时间倒序排列，可以按电梯编号或故障现象搜索，也可以按状态筛选。点「编辑」可修改记录，点「删除」可删除记录，点「导出CSV」可把全部故障记录导出为 Excel 可打开的表格。</p>
+      <p>故障记录保存在本机，和报告一样，清除浏览器数据或卸载 App 会丢失，请定期用「导出CSV」备份。</p>
       <h3>第三章 使用限制与免责声明</h3>
       <p><b>3.1 软件功能定位</b></p>
       <p>本软件仅作为电梯限速器测试报告编制及管理的辅助工具。</p>
@@ -394,6 +399,7 @@ table.hist tr:hover td{background:#f4f8fa}
       <p><b>7.1 软件更新</b></p>
       <p>软件作者可能根据实际情况对软件进行维护、修复或功能更新。</p>
 <p>v3.1.4 更新内容：App 内置使用说明同步为仓库最新版（限速器编号快捷录入、删除公章、报告日期设置说明）。</p>
+<p>v3.1.5 更新内容：新增故障记录模块，可记录电梯编号、故障时间、故障现象、处理情况和处理状态，支持搜索、按状态筛选和导出 CSV。</p>
       <p>软件更新不代表对既有报告数据的真实性或准确性作出重新确认。</p>
       <p><b>7.2 用户反馈</b></p>
       <p>用户在使用过程中如发现软件异常、功能问题或其他需要改进的内容，可通过软件提供的反馈渠道联系作者。</p>
@@ -499,6 +505,21 @@ table.hist tr:hover td{background:#f4f8fa}
     <div id="fNoBridge" class="hint" style="padding:16px;text-align:center" hidden>文件存放功能仅在安卓 App 内可用；当前是在浏览器里打开，导出的文件保存在浏览器下载文件夹。</div>
   </div>
   </section>
+  <section class="page" id="secFault" hidden>
+  <div class="hd">故障记录 <span class="sp"></span><input id="fqFault" placeholder="搜索 电梯编号 / 故障现象" style="width:200px"><select id="fqStatus" style="width:110px"><option value="">全部状态</option><option>待处理</option><option>处理中</option><option>已处理</option></select><button class="btn" id="bFaultCsv">导出CSV</button></div>
+  <div class="bd">
+    <div class="g">
+      <div><label>电梯编号</label><input id="fElevNo" placeholder="如 L8"></div>
+      <div><label>故障时间</label><input id="fTime" type="datetime-local"></div>
+      <div><label>状态</label><select id="fStatus"><option>待处理</option><option>处理中</option><option>已处理</option></select></div>
+      <div class="full"><label>故障现象</label><textarea id="fSymptom" rows="2" placeholder="如：运行中突然停梯，轿厢困人"></textarea></div>
+      <div class="full"><label>处理情况</label><textarea id="fHandling" rows="2" placeholder="如：已复位，检查门锁回路，待配件到货更换"></textarea></div>
+    </div>
+    <div style="display:flex;gap:8px;margin-top:10px"><button class="btn pri" id="bFaultSave" type="button">保存记录</button><button class="btn" id="bFaultCancel" type="button" hidden>取消编辑</button><button class="btn" id="bFaultClear" type="button">清空</button></div>
+    <table class="hist" style="margin-top:14px"><thead><tr><th>故障时间</th><th>电梯编号</th><th>故障现象</th><th>状态</th><th></th></tr></thead><tbody id="faultBody"></tbody></table>
+    <div id="faultEmpty" class="hint" style="padding:16px;text-align:center">暂无故障记录。填好上面表单点“保存记录”即可添加。</div>
+  </div>
+  </section>
   <section class="page" id="secSet" hidden>
   <div class="hd">设置</div>
   <div class="bd">
@@ -531,13 +552,14 @@ table.hist tr:hover td{background:#f4f8fa}
   </div>
   <div class="ft"><button class="btn" id="sCancel" type="button">取消</button><button class="btn pri" id="sSave">保存设置</button></div>
   <div class="bd"><button class="btn" id="bManual" type="button" style="width:100%">软件使用说明</button></div>
-  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.1.4</div>
+  <div id="verFoot" style="padding:8px 16px 12px;text-align:center;color:var(--muted);font-size:12px">版本号 3.1.5</div>
   </section>
 </div>
 <nav class="tabbar">
   <button type="button" id="tabFill" class="on">填写</button>
   <button type="button" id="tabView">查看报告</button>
   <button type="button" id="tabFiles">已保存报告</button>
+<button type="button" id="tabFault">故障记录</button>
   <button type="button" id="tabSet">设置</button>
 </nav>
 
@@ -780,6 +802,29 @@ var __awaiter = (this && this.__awaiter) || function (thisArg, _arguments, P, ge
                     return resp('ok');
                 }
                 return resp(recs);
+            }
+            if (p === '/api/faults') {
+                let faults = rd('gov_faults', []);
+                if (m === 'POST') {
+                    const r = body();
+                    if (!r.id)
+                        r.id = rid();
+                    r.savedAt = r.savedAt || now();
+                    const i = faults.findIndex(x => x.id === r.id);
+                    if (i >= 0)
+                        faults[i] = r;
+                    else
+                        faults.push(r);
+                    store.set('gov_faults', JSON.stringify(faults));
+                    return resp(r);
+                }
+                if (m === 'DELETE') {
+                    const id = u.searchParams.get('id');
+                    faults = faults.filter(x => x.id !== id);
+                    store.set('gov_faults', JSON.stringify(faults));
+                    return resp('ok');
+                }
+                return resp(faults);
             }
             if (p === '/api/docx')
                 return resp(yield buildDocx(body()), 'application/vnd.openxmlformats-officedocument.wordprocessingml.document');
@@ -1462,7 +1507,7 @@ function download(blob, name) {
     } const r = yield api('/api/stash?name=' + encodeURIComponent(name) + '&type=' + encodeURIComponent(blob.type || 'application/octet-stream'), { method: 'POST', body: blob }); const id = yield r.text(); const a = document.createElement('a'); a.href = '/dl/' + id; a.download = name; document.body.appendChild(a); a.click(); setTimeout(() => a.remove(), 1000); });
 }
 /* 底部导航：四个板块各占一屏，切换时只显示当前板块（不再用 dialog 盖住其他屏幕） */
-const TAB_NAMES = ['fill', 'view', 'files', 'set'];
+const TAB_NAMES = ['fill', 'view', 'files', 'fault', 'set'];
 const cap = s => s[0].toUpperCase() + s.slice(1);
 function showTab(name) {
     TAB_NAMES.forEach(n => {
@@ -1472,6 +1517,8 @@ function showTab(name) {
     document.body.classList.toggle('showprev', name === 'view'); // 只留给打印时判断当前是不是报告页
     if (name === 'files')
         loadFiles();
+    if (name === 'fault')
+        loadFaults();
     if (name === 'view')
         fit();
     if (name === 'set')
@@ -1481,6 +1528,7 @@ function showTab(name) {
 $('#tabFill').onclick = () => showTab('fill');
 $('#tabView').onclick = () => showTab('view');
 $('#tabFiles').onclick = () => showTab('files');
+$('#tabFault').onclick = () => showTab('fault');
 $('#tabSet').onclick = () => showTab('set');
 $('#bBack').onclick = () => showTab('fill');
 $('#bManual').onclick = () => { document.getElementById('noticeOverlay').hidden = false; };
@@ -1548,6 +1596,81 @@ $('#bCsv').onclick = () => {
     const lines = [head.map(q).join(',')].concat(hist.map(({ form: f }) => [f.date, f.unit, f.contact, f.phone, f.address, f.location, f.elevNo, f.rated, f.gear, f.rope, f.govModel, f.govNo].concat(f.rows.reduce((a, r) => a.concat([r.u, r.d, r.m]), []), [f.problem, f.conclusion, f.inspector, f.reviewer]).map(q).join(',')));
     const csvName = '限速器校验记录汇总.csv';
     download(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), csvName).then(() => afterExport(csvName));
+};
+/* 故障记录 */
+let faults = [];
+let faultEditId = null;
+function faultStatusTag(s) {
+    return s === '已处理' ? `<span class="tag ok">${esc(s)}</span>` : `<span class="tag bad">${esc(s)}</span>`;
+}
+function faultTimeStr(f) { return f.faultTime ? f.faultTime.replace('T', ' ') : (f.savedAt || ''); }
+function loadFaults() {
+    return __awaiter(this, void 0, void 0, function* () { faults = yield (yield api('/api/faults')).json(); faults.sort((a, b) => (b.faultTime || b.savedAt || '').localeCompare(a.faultTime || a.savedAt || '')); drawFaults(); });
+}
+function drawFaults() {
+    const q = ($('#fqFault').value || '').trim().toLowerCase();
+    const st = $('#fqStatus').value;
+    const rows = faults.filter(f => (!st || f.status === st) && (!q || [f.elevNo, f.symptom, f.handling].join(' ').toLowerCase().includes(q)));
+    $('#faultEmpty').hidden = rows.length > 0;
+    $('#faultBody').innerHTML = rows.map(f => {
+        const sym = (f.symptom || '');
+        return `<tr><td style="white-space:nowrap">${esc(faultTimeStr(f))}</td><td>${esc(f.elevNo)}</td><td>${esc(sym.length > 24 ? sym.slice(0, 24) + '…' : sym)}</td><td>${faultStatusTag(f.status || '待处理')}</td><td style="white-space:nowrap"><button class="btn" data-fedit="${f.id}">编辑</button> <button class="btn" data-fdel="${f.id}">删除</button></td></tr>`;
+    }).join('');
+}
+function faultResetForm() {
+    faultEditId = null;
+    $('#fElevNo').value = '';
+    $('#fTime').value = '';
+    $('#fStatus').value = '待处理';
+    $('#fSymptom').value = '';
+    $('#fHandling').value = '';
+    $('#bFaultSave').textContent = '保存记录';
+    $('#bFaultCancel').hidden = true;
+}
+$('#fqFault').oninput = drawFaults;
+$('#fqStatus').onchange = drawFaults;
+$('#bFaultClear').onclick = faultResetForm;
+$('#bFaultCancel').onclick = faultResetForm;
+$('#bFaultSave').onclick = () => __awaiter(void 0, void 0, void 0, function* () {
+    const elevNo = $('#fElevNo').value.trim();
+    const symptom = $('#fSymptom').value.trim();
+    if (!elevNo) { toast('请填写电梯编号'); return; }
+    if (!symptom) { toast('请填写故障现象'); return; }
+    let faultTime = $('#fTime').value;
+    if (!faultTime) { const d = new Date(), p = n => String(n).padStart(2, '0'); faultTime = d.getFullYear() + '-' + p(d.getMonth() + 1) + '-' + p(d.getDate()) + 'T' + p(d.getHours()) + ':' + p(d.getMinutes()); }
+    const rec = { id: faultEditId || '', elevNo: elevNo, faultTime: faultTime, status: $('#fStatus').value, symptom: symptom, handling: $('#fHandling').value.trim() };
+    const old = faultEditId ? faults.find(x => x.id === faultEditId) : null;
+    if (old) rec.savedAt = old.savedAt;
+    yield api('/api/faults', { method: 'POST', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify(rec) });
+    toast(faultEditId ? '已保存修改' : '已添加故障记录');
+    faultResetForm();
+    yield loadFaults();
+});
+$('#faultBody').onclick = (e) => __awaiter(void 0, void 0, void 0, function* () {
+    const ed = e.target.dataset.fedit, del = e.target.dataset.fdel;
+    if (ed) {
+        const f = faults.find(x => x.id === ed);
+        if (!f) return;
+        faultEditId = f.id;
+        $('#fElevNo').value = f.elevNo || '';
+        $('#fTime').value = (f.faultTime || '').slice(0, 16);
+        $('#fStatus').value = f.status || '待处理';
+        $('#fSymptom').value = f.symptom || '';
+        $('#fHandling').value = f.handling || '';
+        $('#bFaultSave').textContent = '保存修改';
+        $('#bFaultCancel').hidden = false;
+        scrollTo(0, 0);
+    }
+    if (del && (yield askConfirm('确定删除这条故障记录吗？'))) {
+        yield api('/api/faults?id=' + del, { method: 'DELETE' });
+        yield loadFaults();
+    }
+});
+$('#bFaultCsv').onclick = () => {
+    const head = ['故障时间', '电梯编号', '故障现象', '处理情况', '状态'];
+    const q = s => '"' + String(s !== null && s !== void 0 ? s : '').replace(/"/g, '""') + '"';
+    const lines = [head.map(q).join(',')].concat(faults.map(f => [faultTimeStr(f), f.elevNo, f.symptom, f.handling, f.status].map(q).join(',')));
+    download(new Blob(['﻿' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8' }), '电梯故障记录汇总.csv');
 };
 /* exported files (Android app file store; in a browser the bridge does not exist) */
 function hasFilesBridge() { return typeof AndroidFiles !== 'undefined' && AndroidFiles && typeof AndroidFiles.listFiles === 'function'; }
