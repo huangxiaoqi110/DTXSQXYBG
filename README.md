@@ -55,7 +55,7 @@
 
 ## 下载
 
-最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/Sla/releases) 里下载：`限速器助手.apk`。
+最新版 APK 在 [Releases](https://github.com/huangxiaoqi110/Sla/releases) 里下载：`xiansuqi-zhushou-v3.1.3.apk`。
 
 ## 开源协议
 
